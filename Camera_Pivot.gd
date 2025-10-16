@@ -1,4 +1,4 @@
-extends Position3D
+extends Marker3D
 
 var x_angle = 0.0
 var y_angle = 0.0

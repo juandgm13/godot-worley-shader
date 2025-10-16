@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, skip_vertex_transform;
 
-uniform sampler2D albedo_texture : hint_albedo;
+uniform sampler2D albedo_texture : source_color;
 uniform float depth = 128.0;
 uniform vec3 light_dir = vec3(0.0, 1.0, -1.0);
 
@@ -42,7 +42,7 @@ void vertex() {
 	dir = (inverse(MODELVIEW_MATRIX) * vec4(normalize(VERTEX), 0.0)).xyz;
 	
 	// and our light dir
-	ldir = (inverse(WORLD_MATRIX) * vec4(normalize(light_dir),0.0)).xyz;
+	ldir = (inverse(MODEL_MATRIX) * vec4(normalize(light_dir),0.0)).xyz;
 	
 	// wind..
 	offset = vec3(TIME*0.2, 0.0, TIME*0.1);

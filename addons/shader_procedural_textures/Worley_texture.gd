@@ -1,8 +1,8 @@
-tool
-extends Viewport
+@tool
+extends SubViewport
 
-export var texture_size = Vector3(128.0, 128.0, 1.0) setget set_texture_size, get_texture_size
-export var max_distance = 0.5 setget set_max_distance, get_max_distance
+@export var texture_size = Vector3(128.0, 128.0, 1.0): get = get_texture_size, set = set_texture_size
+@export var max_distance = 0.5: get = get_max_distance, set = set_max_distance
 
 var color_rect = null
 var material = null
@@ -22,14 +22,14 @@ func set_texture_size(new_size):
 	
 	# resize our texture
 	if color_rect:
-		color_rect.rect_size = Vector2(new_size.x, new_size.y * new_size.z);
+		color_rect.size = Vector2(new_size.x, new_size.y * new_size.z);
 	
 	# let our shader know...
 	if material:
-		material.set_shader_param("texture_rect", texture_size)
+		material.set_shader_parameter("texture_rect", texture_size)
 	
 	# and re-render our viewport
-	self.render_target_update_mode = Viewport.UPDATE_ONCE
+	self.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func get_texture_size():
 	return texture_size
@@ -40,35 +40,35 @@ func set_max_distance(p_distance):
 	
 	max_distance = p_distance
 	if material:
-		material.set_shader_param("max_distance", max_distance)
+		material.set_shader_parameter("max_distance", max_distance)
 	
 	# and re-render our viewport
-	self.render_target_update_mode = Viewport.UPDATE_ONCE
+	self.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func get_max_distance():
 	return max_distance
 
 func _random():
-	var point = Vector3(rand_range(0.0, 1.0), rand_range(0.0, 1.0), rand_range(0.0, 1.0))
+	var point = Vector3(randf_range(0.0, 1.0), randf_range(0.0, 1.0), randf_range(0.0, 1.0))
 
 func make_random_points():
 	# should make a seed optional
 	if material:
-		material.set_shader_param("worley_point_01", _random())
-		material.set_shader_param("worley_point_02", _random())
-		material.set_shader_param("worley_point_03", _random())
-		material.set_shader_param("worley_point_04", _random())
-		material.set_shader_param("worley_point_05", _random())
-		material.set_shader_param("worley_point_06", _random())
-		material.set_shader_param("worley_point_07", _random())
-		material.set_shader_param("worley_point_08", _random())
-		material.set_shader_param("worley_point_09", _random())
-		material.set_shader_param("worley_point_10", _random())
-		material.set_shader_param("worley_point_11", _random())
-		material.set_shader_param("worley_point_12", _random())
-		material.set_shader_param("worley_point_13", _random())
-		material.set_shader_param("worley_point_14", _random())
-		material.set_shader_param("worley_point_15", _random())
+		material.set_shader_parameter("worley_point_01", _random())
+		material.set_shader_parameter("worley_point_02", _random())
+		material.set_shader_parameter("worley_point_03", _random())
+		material.set_shader_parameter("worley_point_04", _random())
+		material.set_shader_parameter("worley_point_05", _random())
+		material.set_shader_parameter("worley_point_06", _random())
+		material.set_shader_parameter("worley_point_07", _random())
+		material.set_shader_parameter("worley_point_08", _random())
+		material.set_shader_parameter("worley_point_09", _random())
+		material.set_shader_parameter("worley_point_10", _random())
+		material.set_shader_parameter("worley_point_11", _random())
+		material.set_shader_parameter("worley_point_12", _random())
+		material.set_shader_parameter("worley_point_13", _random())
+		material.set_shader_parameter("worley_point_14", _random())
+		material.set_shader_parameter("worley_point_15", _random())
 
 func _ready():
 	color_rect = get_node("ColorRect")
